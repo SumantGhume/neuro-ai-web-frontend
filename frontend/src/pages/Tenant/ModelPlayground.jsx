@@ -20,11 +20,11 @@ export default function ModelPlayground() {
   const { user, isSuperAdmin } = useAuth();
   const [keys, setKeys] = useState([]);
   const [selectedKey, setSelectedKey] = useState('');
-  const [model, setModel] = useState('gpt-4o');
+  const [model, setModel] = useState('qwen2.5:3b');
   const [systemPrompt, setSystemPrompt] = useState('You are an expert AI assistant powering enterprise workflows.');
   const [userPrompt, setUserPrompt] = useState('Explain the benefits of multi-tenant AI rate limiting in two concise bullet points.');
-  const [temperature, setTemperature] = useState(0.7);
-  const [maxTokens, setMaxTokens] = useState(256);
+  const [temperature, setTemperature] = useState(0.3);
+  const [maxTokens, setMaxTokens] = useState(1024);
 
   const [loading, setLoading] = useState(false);
   const [response, setResponse] = useState(null);
@@ -184,8 +184,8 @@ console.log(data);`;
             </span>
           </div>
 
-          {/* Model Selector & Temperature */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: '1rem' }}>
+          {/* Model Selector, Temperature & Max Tokens */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 0.8fr', gap: '0.85rem' }}>
             <div>
               <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: '0.35rem' }}>
                 AI Model
@@ -202,12 +202,38 @@ console.log(data);`;
                   fontWeight: 600
                 }}
               >
-                <option value="gpt-4o">OpenAI GPT-4o (Multimodal)</option>
-                <option value="gpt-4o-mini">OpenAI GPT-4o-mini (Fast)</option>
-                <option value="claude-3-5-sonnet">Claude 3.5 Sonnet</option>
-                <option value="gemini-1.5-pro">Google Gemini 1.5 Pro</option>
+                <option value="qwen2.5:3b">Qwen 2.5 3B (Local GPU)</option>
+                <option value="qwen2.5:1.5b">Qwen 2.5 1.5B (Fast Local)</option>
+                <option value="gpt-4o">OpenAI GPT-4o (Gateway Alias)</option>
+                <option value="gpt-4o-mini">OpenAI GPT-4o-mini (Alias)</option>
+                <option value="claude-3-5-sonnet">Claude 3.5 Sonnet (Alias)</option>
+                <option value="gemini-1.5-pro">Google Gemini 1.5 Pro (Alias)</option>
                 <option value="deepseek-r1">DeepSeek R1 (Reasoning)</option>
                 <option value="meta-llama/llama-3-8b">Meta LLaMA 3 8B</option>
+              </select>
+            </div>
+
+            <div>
+              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: '0.35rem' }}>
+                Temperature
+              </label>
+              <select
+                value={temperature}
+                onChange={(e) => setTemperature(Number(e.target.value))}
+                style={{
+                  width: '100%',
+                  padding: '0.65rem 0.75rem',
+                  borderRadius: '10px',
+                  border: '1px solid var(--border-color)',
+                  fontSize: '0.85rem',
+                  fontWeight: 600
+                }}
+              >
+                <option value={0.2}>0.2 (Exact / Factual)</option>
+                <option value={0.3}>0.3 (Accurate)</option>
+                <option value={0.5}>0.5 (Balanced)</option>
+                <option value={0.7}>0.7 (Standard)</option>
+                <option value={1.0}>1.0 (Creative)</option>
               </select>
             </div>
 
@@ -218,7 +244,7 @@ console.log(data);`;
               <input
                 type="number"
                 min="16"
-                max="2048"
+                max="8192"
                 value={maxTokens}
                 onChange={(e) => setMaxTokens(e.target.value)}
                 style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid var(--border-color)', fontSize: '0.85rem' }}
@@ -344,7 +370,8 @@ console.log(data);`;
               <h3 style={{ fontSize: '0.95rem', fontWeight: 700, margin: 0 }}>Model Response</h3>
               {response?.data?.usage && (
                 <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
-                  {response.data.usage.total_tokens} tokens
+                  {response.data._meta?.resolved_model ? `${response.data._meta.resolved_model} · ` : ''}
+                  {response.data.usage.prompt_tokens} in + {response.data.usage.completion_tokens} out ({response.data.usage.total_tokens} tokens)
                 </span>
               )}
             </div>

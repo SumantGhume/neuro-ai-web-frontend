@@ -1,0 +1,27 @@
+{
+  "include": [
+    "fastapi_backend"
+  ],
+  "exclude": [
+    "**/node_modules",
+    "**/__pycache__",
+    "fastapi_backend/.venv",
+    "fastapi_backend/venv"
+  ],
+  "executionEnvironments": [
+    {
+      "root": "fastapi_backend",
+      "extraPaths": [
+        "fastapi_backend",
+        "fastapi_backend/app"
+      ]
+    }
+  ],
+  "venvPath": "fastapi_backend",
+  "venv": ".venv",
+  "pythonVersion": "3.11",
+  "pythonPlatform": "Windows",
+  "typeCheckingMode": "basic",
+  "reportMissingImports": "none",
+  "reportMissingTypeStubs": "none"
+}

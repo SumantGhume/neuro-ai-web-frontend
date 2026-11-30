@@ -10,6 +10,10 @@ import ClientsManager from './pages/SuperAdmin/ClientsManager.jsx';
 import ManualBilling from './pages/SuperAdmin/ManualBilling.jsx';
 import ModelsPricing from './pages/SuperAdmin/ModelsPricing.jsx';
 import PlatformSettings from './pages/SuperAdmin/PlatformSettings.jsx';
+import ProvidersManager from './pages/SuperAdmin/ProvidersManager.jsx';
+import ModelBenchmarking from './pages/SuperAdmin/ModelBenchmarking.jsx';
+import ModelEvaluations from './pages/SuperAdmin/ModelEvaluations.jsx';
+import AIUsageAnalytics from './pages/SuperAdmin/AIUsageAnalytics.jsx';
 
 // Client Pages
 import ClientDashboard from './pages/Client/ClientDashboard.jsx';
@@ -20,6 +24,7 @@ import ModelPlayground from './pages/Client/ModelPlayground.jsx';
 function AppContent() {
   const { user, isAuthenticated, isSuperAdmin, isClient, loading, logout } = useAuth();
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [inspectedModelKey, setInspectedModelKey] = useState(null);
   const [showLanding, setShowLanding] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalTab, setAuthModalTab] = useState('login'); // 'login' | 'register'
@@ -120,6 +125,22 @@ function AppContent() {
           return <ManualBilling />;
         case 'models':
           return <ModelsPricing />;
+        case 'providers':
+          return <ProvidersManager onSelectTab={setActiveTab} />;
+        case 'benchmarking':
+          return (
+            <ModelBenchmarking
+              onSelectTab={setActiveTab}
+              onInspectModel={(modelKey) => {
+                setInspectedModelKey(modelKey);
+                setActiveTab('evaluations');
+              }}
+            />
+          );
+        case 'evaluations':
+          return <ModelEvaluations initialModelKey={inspectedModelKey} />;
+        case 'ai-analytics':
+          return <AIUsageAnalytics onSelectTab={setActiveTab} />;
         case 'settings':
           return <PlatformSettings />;
         case 'playground':

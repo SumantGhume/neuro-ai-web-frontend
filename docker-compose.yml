@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: neuroai-mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: neuroai_gateway
+    volumes:
+      - mongo_data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    container_name: neuroai-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+
+  fastapi-backend:
+    build:
+      context: ./fastapi_backend
+      dockerfile: Dockerfile
+    container_name: neuroai-fastapi-backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - FASTAPI_HOST=0.0.0.0
+      - FASTAPI_PORT=8000
+      - ENVIRONMENT=production
+      - FASTAPI_INTERNAL_SECRET=neuroai_internal_microservice_secret_2026
+      - MAX_CONCURRENT_INFERENCES=16
+    volumes:
+      - fastapi_models:/app/models_cache
+    depends_on:
+      - redis
+
+  mern-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: neuroai-mern-gateway
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://mongodb:27017/neuroai_gateway
+      - REDIS_URL=redis://redis:6379
+      - FASTAPI_BASE_URL=http://fastapi-backend:8000/api/v1
+      - FASTAPI_INTERNAL_SECRET=neuroai_internal_microservice_secret_2026
+    depends_on:
+      - mongodb
+      - redis
+      - fastapi-backend
+
+volumes:
+  mongo_data:
+  redis_data:
+  fastapi_models:
+
+

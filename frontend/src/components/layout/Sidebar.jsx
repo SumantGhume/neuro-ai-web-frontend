@@ -10,7 +10,10 @@ import {
   BarChart2,
   HelpCircle,
   LogOut,
-  Zap
+  Zap,
+  Server,
+  Award,
+  CheckSquare
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 
@@ -58,12 +61,6 @@ export default function Sidebar({ activeTab, onSelectTab, onNavigateLanding }) {
                   <CreditCard size={18} /> Manual Credits
                 </button>
                 <button
-                  onClick={() => onSelectTab('models')}
-                  className={`menu-item ${activeTab === 'models' ? 'active' : ''}`}
-                >
-                  <Cpu size={18} /> AI Models & Tokens
-                </button>
-                <button
                   onClick={() => onSelectTab('playground')}
                   className={`menu-item ${activeTab === 'playground' ? 'active' : ''}`}
                 >
@@ -94,6 +91,47 @@ export default function Sidebar({ activeTab, onSelectTab, onNavigateLanding }) {
             )}
           </div>
         </div>
+
+        {/* Section: AI INFRASTRUCTURE (Super Admin Only) */}
+        {isSuperAdmin && (
+          <div style={{ marginBottom: '2rem' }}>
+            <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.08em', marginBottom: '0.85rem', paddingLeft: '0.75rem' }}>
+              AI INFRASTRUCTURE
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+              <button
+                onClick={() => onSelectTab('models')}
+                className={`menu-item ${activeTab === 'models' ? 'active' : ''}`}
+              >
+                <Cpu size={18} /> Models
+              </button>
+              <button
+                onClick={() => onSelectTab('providers')}
+                className={`menu-item ${activeTab === 'providers' ? 'active' : ''}`}
+              >
+                <Server size={18} /> Providers
+              </button>
+              <button
+                onClick={() => onSelectTab('benchmarking')}
+                className={`menu-item ${activeTab === 'benchmarking' ? 'active' : ''}`}
+              >
+                <Award size={18} /> Model Benchmarking
+              </button>
+              <button
+                onClick={() => onSelectTab('evaluations')}
+                className={`menu-item ${activeTab === 'evaluations' ? 'active' : ''}`}
+              >
+                <CheckSquare size={18} /> Model Evaluations
+              </button>
+              <button
+                onClick={() => onSelectTab('ai-analytics')}
+                className={`menu-item ${activeTab === 'ai-analytics' ? 'active' : ''}`}
+              >
+                <BarChart2 size={18} /> AI Usage Analytics
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Section: GENERAL */}
         <div>
