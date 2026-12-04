@@ -1502,8 +1502,9 @@ export default function ModelBenchmarking({ onSelectTab, onInspectModel }) {
                     <th>Model</th>
                     <th>Status</th>
                     <th>Quality</th>
+                    <th>Assessment</th>
                     <th>Latency</th>
-                    <th>Dup %</th>
+                    <th>Dup / Overlaps</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1517,8 +1518,18 @@ export default function ModelBenchmarking({ onSelectTab, onInspectModel }) {
                         </span>
                       </td>
                       <td>{ex.qualityScore ?? '—'}</td>
+                      <td>
+                        {ex.diagnosticSummary?.overallAssessment ? (
+                          <span className={ex.diagnosticSummary.overallAssessment === 'Strong' ? 'badge-mint' : ex.diagnosticSummary.overallAssessment === 'Moderate' ? 'badge-amber' : 'badge-coral'}>
+                            {ex.diagnosticSummary.overallAssessment}
+                          </span>
+                        ) : '—'}
+                      </td>
                       <td>{ex.latencyMs}ms</td>
-                      <td>{ex.duplicationReport?.duplicateRate ?? 0}%</td>
+                      <td>
+                        {ex.duplicationReport?.duplicateRate ?? 0}% dup
+                        {(ex.duplicationReport?.semanticOverlaps || 0) > 0 && ` / ${ex.duplicationReport.semanticOverlaps} ovlp`}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
