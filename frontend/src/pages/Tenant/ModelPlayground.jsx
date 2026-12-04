@@ -274,9 +274,23 @@ console.log(data);`;
 
           {/* User Prompt */}
           <div>
-            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: '0.35rem' }}>
-              User Prompt
-            </label>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, margin: 0 }}>
+                User Prompt
+              </label>
+              <button
+                type="button"
+                onClick={() =>
+                  setUserPrompt(
+                    'Explain the benefits of multi-tenant AI rate limiting.\n\nRequirements:\n- Generate exactly 30 numbered points.\n- Each point must describe a technically distinct benefit.\n- Focus exclusively on benefits directly attributable to rate limiting in multi-tenant AI API gateways.\n- Include tenant fairness, RPM, TPM, concurrency, cost control, quotas, burst handling, resource protection, SLA management, monitoring and abuse prevention.\n- Avoid general SaaS benefits unless directly linked to rate limiting.\n- Do not repeat the same idea using different wording.\n- Do not make unsupported claims about security, DDoS protection, compliance or infrastructure cost.\n- Each point must be one concise sentence.\n- Output only the numbered list.'
+                  )
+                }
+                className="btn-light-pill"
+                style={{ padding: '0.2rem 0.6rem', fontSize: '0.72rem' }}
+              >
+                Load 30-Pt Technical Prompt
+              </button>
+            </div>
             <textarea
               rows={4}
               value={userPrompt}
@@ -371,6 +385,7 @@ console.log(data);`;
               {response?.data?.usage && (
                 <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
                   {response.data._meta?.resolved_model ? `${response.data._meta.resolved_model} · ` : ''}
+                  {response.data._meta?.tokens_per_sec ? `${response.data._meta.tokens_per_sec} tok/s · ` : ''}
                   {response.data.usage.prompt_tokens} in + {response.data.usage.completion_tokens} out ({response.data.usage.total_tokens} tokens)
                 </span>
               )}
