@@ -401,22 +401,49 @@ export default function ModelEvaluations({ initialModelKey = null }) {
           {/* Repetition Findings */}
           {activeSection === 'repetition' && (
             <div className="card">
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '1rem' }}>Response Duplication Report</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '1rem' }}>Response Duplication &amp; Conceptual Overlap Report</h3>
               {(details?.repetitionFindings || []).length === 0 ? (
-                <div style={{ color: 'var(--color-mint)', fontWeight: 600 }}>Zero repeated items detected across evaluated tests.</div>
+                <div style={{ color: 'var(--color-mint)', fontWeight: 600 }}>Zero repeated items or conceptual overlaps detected across evaluated tests.</div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                   {details.repetitionFindings.map((rf) => (
                     <div key={rf.executionId} style={{ padding: '1rem', border: '1px solid var(--border-subtle)', borderRadius: '12px' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
                         <strong>{rf.testCaseName}</strong>
-                        <span className="badge-coral">Duplicate Rate: {rf.duplicateRate}% ({rf.uniqueItems}/{rf.totalItems} unique)</span>
+                        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                          <span className={rf.status === 'FAIL' ? 'badge-coral' : rf.status === 'WARN' ? 'badge-amber' : 'badge-mint'}>
+                            {rf.status || 'WARN'}
+                          </span>
+                          <span className="badge-coral">Exact/Near Dup: {rf.duplicateRate}% ({rf.uniqueItems}/{rf.totalItems} unique)</span>
+                          {(rf.semanticOverlaps || 0) > 0 && (
+                            <span className="badge-amber">
+                              Semantic Overlaps: {rf.semanticOverlaps} (Est. {rf.distinctConceptEstimate}/{rf.totalItems} distinct concepts)
+                            </span>
+                          )}
+                        </div>
                       </div>
+
+                      {rf.conceptClusters?.length > 0 && (
+                        <div style={{ marginTop: '0.55rem', display: 'flex', gap: '0.4rem', flexWrap: 'wrap', fontSize: '0.74rem' }}>
+                          {rf.conceptClusters.map((cc, idx) => (
+                            <span key={idx} className="badge-indigo" style={{ fontSize: '0.7rem' }}>
+                              Cluster "{cc.concept}": {cc.count} items (#{cc.items.join(', #')})
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
                       <div style={{ marginTop: '0.6rem', display: 'flex', flexDirection: 'column', gap: '0.4rem', fontSize: '0.8rem' }}>
                         {rf.repeatedGroups?.map((g, i) => (
-                          <div key={i} style={{ background: 'var(--bg-card-subtle)', padding: '0.5rem 0.75rem', borderRadius: '8px' }}>
+                          <div key={`exact-${i}`} style={{ background: '#fef2f2', padding: '0.5rem 0.75rem', borderRadius: '8px' }}>
                             <strong>Item {g.duplicateIndex} repeats Item {g.originalIndex}</strong> (similarity {g.similarity}, {g.matchType}):
                             <div style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>"{g.duplicatePreview}..."</div>
+                          </div>
+                        ))}
+                        {rf.semanticOverlapGroups?.map((g, i) => (
+                          <div key={`sem-${i}`} style={{ background: '#fffbeb', padding: '0.5rem 0.75rem', borderRadius: '8px' }}>
+                            <strong>Item {g.overlapIndex} conceptually overlaps Item {g.originalIndex}</strong> (cluster: {g.conceptCluster}, sim {g.similarity}):
+                            <div style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>"{g.overlapPreview}..."</div>
                           </div>
                         ))}
                       </div>
@@ -430,7 +457,7 @@ export default function ModelEvaluations({ initialModelKey = null }) {
           {/* Response Samples */}
           {activeSection === 'samples' && (
             <div className="card">
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '1rem' }}>Recent Response Samples & Manual Override</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '1rem' }}>Recent Response Samples &amp; Automated Diagnostic Scorecard</h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {(details?.samples || []).map((s) => (
                   <div key={s._id} style={{ padding: '1rem', border: '1px solid var(--border-light)', borderRadius: '12px' }}>
@@ -438,6 +465,11 @@ export default function ModelEvaluations({ initialModelKey = null }) {
                       <div>
                         <span className={s.passed ? 'badge-mint' : 'badge-coral'}>{s.passed ? 'PASS' : 'FAIL'}</span>{' '}
                         <strong style={{ marginLeft: '0.4rem' }}>{s.testCaseName}</strong>
+                        {s.diagnosticSummary?.overallAssessment && (
+                          <span className={s.diagnosticSummary.overallAssessment === 'Strong' ? 'badge-mint' : s.diagnosticSummary.overallAssessment === 'Moderate' ? 'badge-amber' : 'badge-coral'} style={{ marginLeft: '0.4rem' }}>
+                            {s.diagnosticSummary.overallAssessment}
+                          </span>
+                        )}
                         {s.manualReview?.overridden && <span className="badge-amber" style={{ marginLeft: '0.4rem' }}>Manually Reviewed</span>}
                       </div>
                       <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
@@ -447,6 +479,29 @@ export default function ModelEvaluations({ initialModelKey = null }) {
                         </button>
                       </div>
                     </div>
+                    {s.diagnosticSummary && (
+                      <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', marginTop: '0.5rem', fontSize: '0.72rem' }}>
+                        {s.diagnosticSummary.instructionFollowing?.status !== 'N/A' && (
+                          <span className={s.diagnosticSummary.instructionFollowing.status === 'PASS' ? 'badge-mint' : 'badge-amber'}>
+                            Instruction: {s.diagnosticSummary.instructionFollowing.status}
+                          </span>
+                        )}
+                        <span className={s.diagnosticSummary.repetition?.status === 'PASS' ? 'badge-mint' : s.diagnosticSummary.repetition?.status === 'WARN' ? 'badge-amber' : 'badge-coral'}>
+                          Repetition: {s.diagnosticSummary.repetition?.status} ({s.diagnosticSummary.repetition?.semanticOverlaps || 0} overlaps)
+                        </span>
+                        <span className={s.diagnosticSummary.topicRelevance?.status === 'PASS' ? 'badge-mint' : 'badge-amber'}>
+                          Relevance: {s.diagnosticSummary.topicRelevance?.status} ({s.diagnosticSummary.topicRelevance?.score ?? '—'})
+                        </span>
+                        {s.diagnosticSummary.technicalAccuracy?.reviewRequired && (
+                          <span className="badge-amber">REVIEW REQUIRED</span>
+                        )}
+                      </div>
+                    )}
+                    {s.diagnosticSummary?.topicRelevance?.missingConcepts?.length > 0 && (
+                      <div style={{ marginTop: '0.45rem', fontSize: '0.74rem', color: '#92400e', background: '#fffbeb', padding: '0.4rem 0.65rem', borderRadius: '8px' }}>
+                        <strong>Missing Concepts:</strong> {s.diagnosticSummary.topicRelevance.missingConcepts.join(', ')}
+                      </div>
+                    )}
                     <div className="code-box" style={{ marginTop: '0.6rem', maxHeight: '160px', overflowY: 'auto', fontSize: '0.78rem', whiteSpace: 'pre-wrap' }}>
                       {s.response}
                     </div>
