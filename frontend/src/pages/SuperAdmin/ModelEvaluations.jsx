@@ -105,20 +105,20 @@ export default function ModelEvaluations({ initialModelKey = null }) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+      <div className="page-header">
         <div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-heading)', margin: 0 }}>
-            Model Evaluations & Diagnostics
+          <h1 className="page-title">
+            Model Evaluations &amp; Diagnostics
           </h1>
           <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', margin: '0.25rem 0 0' }}>
             Category breakdowns, repetition findings, failed test root-cause inspector, and manual human review overrides.
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+        <div className="filter-row" style={{ flex: '0 1 auto' }}>
           <select
             className="input-field"
-            style={{ width: '280px', fontWeight: 600 }}
+            style={{ minWidth: '210px', maxWidth: '300px', fontWeight: 600 }}
             value={selectedModelKey}
             onChange={(e) => setSelectedModelKey(e.target.value)}
           >
@@ -129,7 +129,7 @@ export default function ModelEvaluations({ initialModelKey = null }) {
               </option>
             ))}
           </select>
-          <button onClick={() => loadModelDetails(selectedModelKey)} className="btn-white-pill">
+          <button onClick={() => loadModelDetails(selectedModelKey)} className="btn-white-pill" aria-label="Refresh evaluation details">
             <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
           </button>
         </div>
@@ -142,10 +142,15 @@ export default function ModelEvaluations({ initialModelKey = null }) {
             borderRadius: '12px',
             background: feedback.type === 'success' ? '#ecfdf5' : '#fef2f2',
             color: feedback.type === 'success' ? '#065f46' : '#991b1b',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '0.5rem',
             fontSize: '0.85rem'
           }}
         >
-          {feedback.text}
+          <span>{feedback.text}</span>
+          <button type="button" onClick={() => setFeedback(null)} style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', fontWeight: 700 }}>✕</button>
         </div>
       )}
 
@@ -269,7 +274,7 @@ export default function ModelEvaluations({ initialModelKey = null }) {
           </div>
 
           {/* Sub-tabs for Diagnostics */}
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <div className="tabs-bar">
             {[
               ['failed', `Failed Test Analysis (${details?.failedTests?.length || 0})`],
               ['passed', `Passed Tests (${details?.passedTests?.length || 0})`],
@@ -521,7 +526,8 @@ export default function ModelEvaluations({ initialModelKey = null }) {
           {activeSection === 'history' && (
             <div className="card">
               <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '1rem' }}>Benchmark Run History</h3>
-              <table className="data-table">
+              <div className="table-responsive">
+                <table className="data-table">
                 <thead>
                   <tr>
                     <th>Run Name</th>
@@ -542,7 +548,8 @@ export default function ModelEvaluations({ initialModelKey = null }) {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+                </table>
+              </div>
             </div>
           )}
         </>

@@ -122,7 +122,7 @@ export default function ManualBilling() {
         </div>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(340px, 420px) 1fr', gap: '1.5rem', alignItems: 'start' }}>
+      <div className="grid-split-aside">
         {/* Allocation Form Card */}
         <div className="card">
           <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-heading)', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -155,7 +155,7 @@ export default function ManualBilling() {
               )}
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div className="grid-2col">
               <div>
                 <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
                   Amount Received ({currencySymbol}) *
@@ -189,7 +189,7 @@ export default function ManualBilling() {
               ℹ Platform Rate: 1 {currencySymbol} = {conversionRate} Tokens ({currencySymbol}{amount} = {credits.toLocaleString()} tokens)
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div className="grid-2col">
               <div>
                 <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
                   Payment Mode

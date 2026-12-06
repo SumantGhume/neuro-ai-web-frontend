@@ -382,18 +382,18 @@ export default function ModelBenchmarking({ onSelectTab, onInspectModel }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       {/* Top Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+      <div className="page-header">
         <div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-heading)', margin: 0 }}>
-            AI Model Benchmarking & Evaluation
+          <h1 className="page-title">
+            AI Model Benchmarking &amp; Evaluation
           </h1>
           <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', margin: '0.25rem 0 0' }}>
-            Evaluate, compare, and rank local & remote models across accuracy, instruction adherence, duplication, coding, latency, and cost.
+            Evaluate, compare, and rank local &amp; remote models across accuracy, instruction adherence, duplication, coding, latency, and cost.
           </p>
         </div>
-        <div style={{ display: 'flex', gap: '0.65rem' }}>
+        <div className="filter-row">
           <button onClick={() => loadAll(true)} disabled={loading} className="btn-white-pill">
-            <RefreshCw size={15} className={loading ? 'animate-spin' : ''} /> Sync Providers & Models
+            <RefreshCw size={15} className={loading ? 'animate-spin' : ''} /> Sync Providers &amp; Models
           </button>
           {onSelectTab && (
             <button onClick={() => onSelectTab('providers')} className="btn-dark-pill">
@@ -413,17 +413,23 @@ export default function ModelBenchmarking({ onSelectTab, onInspectModel }) {
             border: `1px solid ${feedback.type === 'success' ? '#a7f3d0' : '#fecaca'}`,
             display: 'flex',
             alignItems: 'center',
+            justifyContent: 'space-between',
             gap: '0.6rem',
             fontSize: '0.85rem'
           }}
         >
-          {feedback.type === 'success' ? <CheckCircle size={16} /> : <AlertTriangle size={16} />}
-          <span>{feedback.text}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+            {feedback.type === 'success' ? <CheckCircle size={16} /> : <AlertTriangle size={16} />}
+            <span>{feedback.text}</span>
+          </div>
+          <button type="button" onClick={() => setFeedback(null)} style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', fontWeight: 700 }} aria-label="Dismiss notification">
+            ✕
+          </button>
         </div>
       )}
 
       {/* Benchmark Overview Stat Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '1rem' }}>
+      <div className="grid-auto-sm">
         <div className="card">
           <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)' }}>TOTAL RUNS</div>
           <div style={{ fontSize: '1.85rem', fontWeight: 800, marginTop: '0.25rem' }}>{overview?.totalRuns ?? 0}</div>
@@ -464,7 +470,7 @@ export default function ModelBenchmarking({ onSelectTab, onInspectModel }) {
       </div>
 
       {/* Navigation Tabs */}
-      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+      <div className="tabs-bar">
         {[
           ['runner', 'Run Benchmark & Monitor', Play],
           ['leaderboard', 'Model Leaderboard', Award],
@@ -488,11 +494,11 @@ export default function ModelBenchmarking({ onSelectTab, onInspectModel }) {
        * TAB 1: RUN BENCHMARK & LIVE EXECUTION MONITOR
        * ====================================================== */}
       {activeTab === 'runner' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(380px, 1.35fr) minmax(320px, 1fr)', gap: '1.25rem', alignItems: 'start' }}>
+        <div className="grid-split-main">
           <form onSubmit={handleStartRun} className="card" style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
             <h3 style={{ fontSize: '1.05rem', fontWeight: 700, margin: 0 }}>Configure New Benchmark Run</h3>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+            <div className="grid-2col">
               <div>
                 <label style={{ fontSize: '0.78rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>Run Name</label>
                 <input className="input-field" placeholder="e.g. Qwen2.5 3B vs 7B Accuracy Check" value={runName} onChange={(e) => setRunName(e.target.value)} />
@@ -538,7 +544,7 @@ export default function ModelBenchmarking({ onSelectTab, onInspectModel }) {
                   No chat models discovered. Start Ollama or connect a provider under <strong>Providers</strong>.
                 </div>
               ) : (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '0.5rem', maxHeight: '210px', overflowY: 'auto' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 200px), 1fr))', gap: '0.5rem', maxHeight: '210px', overflowY: 'auto' }}>
                   {availableModels.map((m) => {
                     const checked = selectedModelKeys.includes(m.modelKey);
                     return (
@@ -602,7 +608,7 @@ export default function ModelBenchmarking({ onSelectTab, onInspectModel }) {
                   </button>
                 </div>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '0.5rem', maxHeight: '200px', overflowY: 'auto' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 200px), 1fr))', gap: '0.5rem', maxHeight: '200px', overflowY: 'auto' }}>
                 {suites.filter((s) => s.enabled).map((s) => {
                   const checked = selectedSuiteIds.includes(s._id);
                   return (
@@ -632,7 +638,7 @@ export default function ModelBenchmarking({ onSelectTab, onInspectModel }) {
             </div>
 
             {/* Execution Config */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.65rem' }}>
+            <div className="grid-3col">
               <div>
                 <label style={{ fontSize: '0.72rem', fontWeight: 700, display: 'block' }}>Repetitions</label>
                 <input type="number" min="1" max="5" className="input-field" value={execCfg.repetitions} onChange={(e) => setExecCfg({ ...execCfg, repetitions: e.target.value })} />
@@ -667,10 +673,10 @@ export default function ModelBenchmarking({ onSelectTab, onInspectModel }) {
               </label>
               <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600, cursor: 'pointer', fontSize: '0.76rem' }}>
                 <input type="checkbox" checked={execCfg.useEmbeddings} onChange={(e) => setExecCfg({ ...execCfg, useEmbeddings: e.target.checked })} />
-                Use Ollama Embeddings for Semantic Duplication & Similarity (falls back cleanly if unavailable)
+                Use Ollama Embeddings for Semantic Duplication &amp; Similarity (falls back cleanly if unavailable)
               </label>
               {execCfg.useJudge && (
-                <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '0.6rem', marginTop: '0.25rem', alignItems: 'center' }}>
+                <div className="grid-2col" style={{ marginTop: '0.25rem', alignItems: 'center' }}>
                   <select className="input-field" value={execCfg.judgeModelKey} onChange={(e) => setExecCfg({ ...execCfg, judgeModelKey: e.target.value })}>
                     <option value="">Select Judge Model...</option>
                     {availableModels.filter((m) => m.available).map((m) => (
@@ -717,7 +723,7 @@ export default function ModelBenchmarking({ onSelectTab, onInspectModel }) {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.5rem', fontSize: '0.76rem', textAlign: 'center' }}>
+                <div className="grid-4col" style={{ fontSize: '0.76rem', textAlign: 'center' }}>
                   <div style={{ background: '#ecfdf5', padding: '0.5rem', borderRadius: '8px' }}>
                     <div style={{ color: '#065f46' }}>Completed</div>
                     <strong>{progressData.completedTests}</strong>
@@ -925,6 +931,20 @@ export default function ModelBenchmarking({ onSelectTab, onInspectModel }) {
                   refreshLeaderboard(rankingProfile, next);
                 }}
               />
+              {Object.values(lbFilter).some(Boolean) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const cleared = { provider: '', model: '', modelSize: '', category: '', isLocal: '', runId: '', dateFrom: '', dateTo: '' };
+                    setLbFilter(cleared);
+                    refreshLeaderboard(rankingProfile, cleared);
+                  }}
+                  className="btn-white-pill"
+                  style={{ padding: '0.35rem 0.75rem', fontSize: '0.74rem', color: 'var(--color-coral)' }}
+                >
+                  Clear Filters
+                </button>
+              )}
             </div>
           </div>
 
@@ -1495,6 +1515,7 @@ export default function ModelBenchmarking({ onSelectTab, onInspectModel }) {
             {inspectRunData.loading ? (
               <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>Loading executions...</div>
             ) : (
+              <div className="table-responsive">
               <table className="data-table">
                 <thead>
                   <tr>
@@ -1534,6 +1555,7 @@ export default function ModelBenchmarking({ onSelectTab, onInspectModel }) {
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </div>
         </div>
@@ -1547,6 +1569,7 @@ export default function ModelBenchmarking({ onSelectTab, onInspectModel }) {
             <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
               Current: <strong>{runDiffData.currentRun.name}</strong> vs Previous: <strong>{runDiffData.previousRun.name}</strong>
             </div>
+            <div className="table-responsive">
             <table className="data-table">
               <thead>
                 <tr>
@@ -1581,6 +1604,7 @@ export default function ModelBenchmarking({ onSelectTab, onInspectModel }) {
                 </tr>
               </tbody>
             </table>
+            </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1rem' }}>
               <button onClick={() => setRunDiffData(null)} className="btn-dark-pill">Close</button>
             </div>

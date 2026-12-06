@@ -366,14 +366,19 @@ export default function BenchmarkSuitesTab({ suites, onRefreshSuites, onQuickExe
             borderRadius: '10px',
             background: feedback.type === 'success' ? '#ecfdf5' : '#fef2f2',
             color: feedback.type === 'success' ? '#065f46' : '#991b1b',
-            fontSize: '0.84rem'
+            fontSize: '0.84rem',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '0.75rem'
           }}
         >
-          {feedback.text}
+          <span>{feedback.text}</span>
+          <button type="button" onClick={() => setFeedback(null)} style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', fontWeight: 700 }}>✕</button>
         </div>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(300px, 1fr) minmax(420px, 1.4fr)', gap: '1.25rem', alignItems: 'start' }}>
+      <div className="grid-split-main">
         {/* Left: Suites List */}
         <div className="card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
@@ -598,12 +603,12 @@ export default function BenchmarkSuitesTab({ suites, onRefreshSuites, onQuickExe
               {editingCase ? `Edit Test Case — ${editingCase.testCode}` : 'Add Custom Test Case'}
             </h3>
             <form onSubmit={handleSaveCase} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '0.6rem' }}>
+              <div className="grid-2col">
                 <input className="input-field" placeholder="Test Code (auto)" value={caseForm.testCode} onChange={(e) => setCaseForm({ ...caseForm, testCode: e.target.value })} />
                 <input className="input-field" required placeholder="Test Name *" value={caseForm.name} onChange={(e) => setCaseForm({ ...caseForm, name: e.target.value })} />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.6rem' }}>
+              <div className="grid-3col">
                 <select className="input-field" value={caseForm.category} onChange={(e) => setCaseForm({ ...caseForm, category: e.target.value })}>
                   {CATEGORIES.filter((c) => c !== 'custom').map((c) => <option key={c} value={c}>{c}</option>)}
                 </select>
@@ -619,7 +624,7 @@ export default function BenchmarkSuitesTab({ suites, onRefreshSuites, onQuickExe
               <textarea rows={3} className="input-field" required placeholder="User Prompt *" value={caseForm.userPrompt} onChange={(e) => setCaseForm({ ...caseForm, userPrompt: e.target.value })} />
               <textarea rows={2} className="input-field" placeholder="Context Document (optional, for Long Context / RAG)" value={caseForm.contextDocument} onChange={(e) => setCaseForm({ ...caseForm, contextDocument: e.target.value })} />
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.6rem' }}>
+              <div className="grid-2col">
                 <input className="input-field" placeholder="Expected Exact Output (optional)" value={caseForm.expectedOutput} onChange={(e) => setCaseForm({ ...caseForm, expectedOutput: e.target.value })} />
                 <input className="input-field" placeholder="Reference Answer (optional)" value={caseForm.referenceAnswer} onChange={(e) => setCaseForm({ ...caseForm, referenceAnswer: e.target.value })} />
               </div>
@@ -644,7 +649,7 @@ export default function BenchmarkSuitesTab({ suites, onRefreshSuites, onQuickExe
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.6rem' }}>
+              <div className="grid-2col">
                 <input type="number" className="input-field" placeholder="Exact Item Count (e.g. 15)" value={caseForm.expectedCount} onChange={(e) => setCaseForm({ ...caseForm, expectedCount: e.target.value })} />
                 <input className="input-field" placeholder="Regex Pattern (optional)" value={caseForm.regexPattern} onChange={(e) => setCaseForm({ ...caseForm, regexPattern: e.target.value })} />
                 <input className="input-field" placeholder="Answer Keywords (comma-separated)" value={caseForm.answerKeywordsText} onChange={(e) => setCaseForm({ ...caseForm, answerKeywordsText: e.target.value })} />
