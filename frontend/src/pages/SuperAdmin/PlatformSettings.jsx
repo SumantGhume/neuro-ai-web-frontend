@@ -141,7 +141,7 @@ export default function PlatformSettings() {
               <h2 style={{ fontSize: '1.1rem', fontWeight: 700, margin: 0 }}>Token Economics & Currency</h2>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
+            <div className="grid-2col" style={{ gap: '1.25rem' }}>
               <div>
                 <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: '0.35rem' }}>
                   Currency Symbol
