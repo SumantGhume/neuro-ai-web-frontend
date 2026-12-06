@@ -139,7 +139,7 @@ console.log(data);`;
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
       {/* Top Banner Header */}
       <div>
-        <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-heading)', margin: 0, letterSpacing: '-0.02em' }}>
+        <h1 className="page-title">
           Interactive AI Gateway Playground
         </h1>
         <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', margin: '0.25rem 0 0' }}>
@@ -148,10 +148,10 @@ console.log(data);`;
       </div>
 
       {/* Main Split Console: Left Config / Prompts | Right Live Output */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 1fr', gap: '1.5rem', alignItems: 'start' }}>
+      <div className="grid-split-main">
         {/* Left Column: Input Console */}
         <div className="card-custom" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
             <h2 style={{ fontSize: '1.1rem', fontWeight: 700, margin: 0 }}>Request Configuration</h2>
             <span style={{ fontSize: '0.75rem', fontWeight: 700, background: 'var(--accent-soft)', color: 'var(--accent-indigo)', padding: '0.2rem 0.6rem', borderRadius: '8px' }}>
               POST /v1/chat/completions
@@ -175,7 +175,8 @@ console.log(data);`;
                   borderRadius: '10px',
                   border: '1px solid var(--border-color)',
                   fontFamily: 'monospace',
-                  fontSize: '0.85rem'
+                  fontSize: '0.85rem',
+                  minWidth: 0
                 }}
               />
             </div>
@@ -185,7 +186,7 @@ console.log(data);`;
           </div>
 
           {/* Model Selector, Temperature & Max Tokens */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 0.8fr', gap: '0.85rem' }}>
+          <div className="grid-3col">
             <div>
               <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: '0.35rem' }}>
                 AI Model

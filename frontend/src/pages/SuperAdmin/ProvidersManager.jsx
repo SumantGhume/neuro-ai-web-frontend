@@ -181,16 +181,16 @@ export default function ProvidersManager({ onSelectTab }) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+      <div className="page-header">
         <div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-heading)', margin: 0 }}>
-            AI Providers & Dynamic Model Discovery
+          <h1 className="page-title">
+            AI Providers &amp; Dynamic Model Discovery
           </h1>
           <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', margin: '0.25rem 0 0' }}>
             Manage Ollama, OpenAI-compatible APIs, credentials (encrypted at rest), concurrency limits, and live model inventory.
           </p>
         </div>
-        <div style={{ display: 'flex', gap: '0.75rem' }}>
+        <div className="filter-row">
           <button onClick={() => loadData(true)} disabled={loading} className="btn-white-pill">
             <RefreshCw size={15} className={loading ? 'animate-spin' : ''} /> Probe All Providers
           </button>
@@ -210,17 +210,21 @@ export default function ProvidersManager({ onSelectTab }) {
             border: `1px solid ${feedback.type === 'success' ? '#a7f3d0' : '#fecaca'}`,
             display: 'flex',
             alignItems: 'center',
+            justifyContent: 'space-between',
             gap: '0.65rem',
             fontSize: '0.85rem'
           }}
         >
-          {feedback.type === 'success' ? <CheckCircle size={17} /> : <AlertTriangle size={17} />}
-          <span>{feedback.text}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+            {feedback.type === 'success' ? <CheckCircle size={17} /> : <AlertTriangle size={17} />}
+            <span>{feedback.text}</span>
+          </div>
+          <button type="button" onClick={() => setFeedback(null)} style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', fontWeight: 700 }}>✕</button>
         </div>
       )}
 
       {/* Provider Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '1.25rem' }}>
+      <div className="grid-auto-lg">
         {providers.map((p) => (
           <div key={p._id} className="card" style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem' }}>
@@ -247,7 +251,7 @@ export default function ProvidersManager({ onSelectTab }) {
               </div>
             )}
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem', fontSize: '0.78rem', background: 'var(--bg-card-subtle)', padding: '0.7rem', borderRadius: '10px' }}>
+            <div className="grid-3col" style={{ fontSize: '0.78rem', background: 'var(--bg-card-subtle)', padding: '0.7rem', borderRadius: '10px' }}>
               <div>
                 <div style={{ color: 'var(--text-muted)' }}>Models</div>
                 <strong style={{ color: 'var(--text-heading)' }}>{p.configuredModels?.length || 0}</strong>
@@ -364,7 +368,7 @@ export default function ProvidersManager({ onSelectTab }) {
               {editingProvider ? `Configure ${editingProvider.name}` : 'Connect AI Provider'}
             </h2>
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+              <div className="grid-2col">
                 <div>
                   <label style={{ fontSize: '0.78rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>Provider Name *</label>
                   <input className="input-field" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="e.g. OpenAI / Groq / Local Ollama" />
@@ -396,7 +400,7 @@ export default function ProvidersManager({ onSelectTab }) {
                 <input type="password" className="input-field" value={form.apiKey} onChange={(e) => setForm({ ...form, apiKey: e.target.value })} placeholder="Encrypted via AES-256-GCM before saving" />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.75rem' }}>
+              <div className="grid-3col">
                 <div>
                   <label style={{ fontSize: '0.78rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>Max Concurrency</label>
                   <input type="number" min="1" max="32" className="input-field" value={form.maxConcurrency} onChange={(e) => setForm({ ...form, maxConcurrency: e.target.value })} />
@@ -411,7 +415,7 @@ export default function ProvidersManager({ onSelectTab }) {
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.75rem' }}>
+              <div className="grid-3col">
                 <div>
                   <label style={{ fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '0.25rem' }}>Input $/1M Tokens</label>
                   <input type="number" step="0.01" className="input-field" value={form.defaultInputCostPer1M} onChange={(e) => setForm({ ...form, defaultInputCostPer1M: e.target.value })} placeholder="Optional" />
