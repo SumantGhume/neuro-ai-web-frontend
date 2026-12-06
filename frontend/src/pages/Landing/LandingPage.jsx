@@ -5,23 +5,23 @@ export default function LandingPage({ onOpenAuth }) {
   return (
     <div style={{ minHeight: '100vh', background: 'linear-gradient(180deg, #FFFFFF 0%, #F4F5F9 100%)' }}>
       {/* Top Header */}
-      <header style={{ maxWidth: '1280px', margin: '0 auto', padding: '1.5rem 2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <header className="landing-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
           <div style={{ width: '36px', height: '36px', background: 'var(--accent-gradient)', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: 'var(--shadow-pill)' }}>
             <Zap size={20} color="#ffffff" />
           </div>
           <span style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-heading)', letterSpacing: '-0.03em' }}>
-            logoipsum<span style={{ color: 'var(--accent-indigo)' }}>•</span>
+            neuroai<span style={{ color: 'var(--accent-indigo)' }}>•</span>
           </span>
         </div>
 
-        <nav style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
+        <nav className="landing-nav">
           <a href="#features" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600 }}>Features</a>
           <a href="#models" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600 }}>AI Models</a>
           <a href="#architecture" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600 }}>Architecture</a>
         </nav>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+        <div className="filter-row">
           <button
             onClick={() => onOpenAuth('login')}
             className="btn-white-pill"
@@ -38,23 +38,23 @@ export default function LandingPage({ onOpenAuth }) {
       </header>
 
       {/* Hero Section */}
-      <section style={{ maxWidth: '1200px', margin: '0 auto', padding: '4rem 2rem 5rem', textAlign: 'center' }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#ffffff', border: '1px solid #e2e8f0', padding: '0.4rem 1rem', borderRadius: 'var(--radius-pill)', boxShadow: '0 2px 6px rgba(0,0,0,0.04)', marginBottom: '1.75rem' }}>
+      <section style={{ maxWidth: '1200px', margin: '0 auto', padding: '2.5rem 1.25rem 3.5rem', textAlign: 'center' }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#ffffff', border: '1px solid #e2e8f0', padding: '0.4rem 1rem', borderRadius: 'var(--radius-pill)', boxShadow: '0 2px 6px rgba(0,0,0,0.04)', marginBottom: '1.5rem', flexWrap: 'wrap', justifyContent: 'center' }}>
           <span style={{ background: 'var(--accent-indigo)', color: '#fff', fontSize: '0.7rem', fontWeight: 700, padding: '0.15rem 0.5rem', borderRadius: 'var(--radius-pill)' }}>ENTERPRISE</span>
-          <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+          <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
             Self-Hosted Multi-Tenant AI Gateway with Upstash Redis Rate Limiting
           </span>
         </div>
 
-        <h1 style={{ fontSize: '3.75rem', fontWeight: 800, color: 'var(--text-heading)', letterSpacing: '-0.04em', lineHeight: 1.15, maxWidth: '920px', margin: '0 auto 1.5rem' }}>
+        <h1 className="landing-hero-title">
           Production AI Gateway For Multi-Tenant Engineering Workloads
         </h1>
 
-        <p style={{ fontSize: '1.15rem', color: 'var(--text-secondary)', maxWidth: '720px', margin: '0 auto 2.5rem', lineHeight: 1.6 }}>
+        <p style={{ fontSize: 'clamp(0.95rem, 2vw, 1.15rem)', color: 'var(--text-secondary)', maxWidth: '720px', margin: '0 auto 2rem', lineHeight: 1.6 }}>
           A unified, OpenAI-compatible proxy interface to access LLMs, Vision, Voice, and OCR models with real-time token metering, cryptographic scoped API keys, and offline billing management.
         </p>
 
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '4.5rem' }}>
+        <div className="filter-row" style={{ justifyContent: 'center', gap: '1rem', marginBottom: '3.5rem' }}>
           <button
             onClick={() => onOpenAuth('register')}
             className="btn-gradient-pill"
@@ -130,7 +130,7 @@ export default function LandingPage({ onOpenAuth }) {
           <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', marginTop: '0.5rem' }}>Security, microsecond rate limiting, and developer ergonomics.</p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
+        <div className="grid-auto-lg">
           <div className="card">
             <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'var(--accent-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
               <Key size={24} color="#4f46e5" />

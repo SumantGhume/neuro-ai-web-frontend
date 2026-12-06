@@ -165,10 +165,34 @@ function AppContent() {
     }
   };
 
+  const handleGlobalSearch = (query, submitted = false) => {
+    if (!submitted || !query) return;
+    const q = query.trim().toLowerCase();
+    if (!q) return;
+    if (isSuperAdmin) {
+      if (q.includes('bench') || q.includes('suite') || q.includes('leader')) setActiveTab('benchmarking');
+      else if (q.includes('eval') || q.includes('fail') || q.includes('rep')) setActiveTab('evaluations');
+      else if (q.includes('prov') || q.includes('ollama')) setActiveTab('providers');
+      else if (q.includes('model')) setActiveTab('models');
+      else if (q.includes('analyt') || q.includes('usage')) setActiveTab('ai-analytics');
+      else if (q.includes('client') || q.includes('tenant')) setActiveTab('clients');
+      else if (q.includes('bill') || q.includes('credit')) setActiveTab('billing');
+      else if (q.includes('play') || q.includes('test')) setActiveTab('playground');
+      else if (q.includes('set')) setActiveTab('settings');
+      else if (q.includes('dash') || q.includes('home')) setActiveTab('dashboard');
+    } else {
+      if (q.includes('key')) setActiveTab('keys');
+      else if (q.includes('analyt') || q.includes('usage')) setActiveTab('analytics');
+      else if (q.includes('play') || q.includes('test')) setActiveTab('playground');
+      else if (q.includes('dash') || q.includes('home')) setActiveTab('dashboard');
+    }
+  };
+
   return (
     <DashboardLayout
       activeTab={activeTab}
       onSelectTab={setActiveTab}
+      onSearch={handleGlobalSearch}
       onNavigateLanding={() => setShowLanding(true)}
     >
       {renderCurrentPage()}

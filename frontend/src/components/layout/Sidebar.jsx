@@ -13,24 +13,43 @@ import {
   Zap,
   Server,
   Award,
-  CheckSquare
+  CheckSquare,
+  X
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 
-export default function Sidebar({ activeTab, onSelectTab, onNavigateLanding }) {
+export default function Sidebar({
+  activeTab,
+  onSelectTab,
+  onNavigateLanding,
+  mobileOpen = false,
+  onCloseMobile
+}) {
   const { user, isSuperAdmin, logout } = useAuth();
 
   return (
-    <aside className="sidebar-container" style={{ width: '260px', flexShrink: 0, minHeight: 'calc(100vh - 2.5rem)' }}>
+    <aside className={`sidebar-container sidebar-desktop ${mobileOpen ? 'open' : ''}`}>
       <div>
-        {/* Brand Logo */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '2.5rem', paddingLeft: '0.5rem' }}>
-          <div style={{ width: '34px', height: '34px', background: 'var(--accent-gradient)', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: 'var(--shadow-pill)' }}>
-            <Zap size={20} color="#ffffff" />
+        {/* Brand Logo + Mobile Close */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '2rem', paddingLeft: '0.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <div style={{ width: '34px', height: '34px', background: 'var(--accent-gradient)', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: 'var(--shadow-pill)' }}>
+              <Zap size={20} color="#ffffff" />
+            </div>
+            <span style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-heading)', letterSpacing: '-0.02em' }}>
+              neuroai<span style={{ color: 'var(--accent-indigo)' }}>•</span>
+            </span>
           </div>
-          <span style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-heading)', letterSpacing: '-0.02em' }}>
-            neuroai<span style={{ color: 'var(--accent-indigo)' }}>•</span>
-          </span>
+          {onCloseMobile && (
+            <button
+              type="button"
+              onClick={onCloseMobile}
+              className="sidebar-close-btn"
+              aria-label="Close navigation menu"
+            >
+              <X size={18} />
+            </button>
+          )}
         </div>
 
         {/* Section: MENU */}

@@ -168,7 +168,7 @@ export default function AdminOverview({ onSelectTab }) {
       </div>
 
       {/* Middle Section: Weekly Requests Chart + Infrastructure Status */}
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1.3fr', gap: '1.25rem' }}>
+      <div className="grid-split-2-1">
         {/* Weekly Invocations Bar Chart */}
         <div className="card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
@@ -264,9 +264,9 @@ export default function AdminOverview({ onSelectTab }) {
       </div>
 
       {/* Bottom Row: Plan Distribution and Real Client Roster */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 2fr', gap: '1.25rem' }}>
+      <div className="grid-split-1-2">
         {/* Plan Breakdown Card */}
-        <div className="card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div className="card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
           <div style={{ width: '130px', height: '130px', borderRadius: '50%', border: '12px solid #4f46e5', borderBottomColor: '#10b981', borderLeftColor: '#f59e0b', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
             <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Revenue</span>
             <span style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-heading)' }}>
