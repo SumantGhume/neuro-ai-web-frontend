@@ -7,11 +7,8 @@ import {
   AlertTriangle,
   RotateCw,
   Trash2,
-  Shield,
-  Eye,
   CheckCircle,
-  RefreshCw,
-  Sliders
+  X
 } from 'lucide-react';
 import { api } from '../../services/api.js';
 
@@ -22,6 +19,7 @@ export default function ApiKeys() {
   const [createdKeyData, setCreatedKeyData] = useState(null);
   const [copied, setCopied] = useState(false);
   const [feedback, setFeedback] = useState(null);
+  const [confirmAction, setConfirmAction] = useState(null);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -73,39 +71,60 @@ export default function ApiKeys() {
     }
   };
 
-  const handleRevoke = async (id) => {
-    if (!confirm('Are you sure you want to revoke this API key? Requests using it will immediately fail.')) return;
-    try {
-      await api.tenant.revokeKey(id);
-      setFeedback({ type: 'success', text: 'API key revoked.' });
-      fetchKeys();
-    } catch (err) {
-      setFeedback({ type: 'error', text: err.message || 'Failed to revoke key.' });
-    }
-  };
-
-  const handleRotate = async (id) => {
-    if (!confirm('Rotating this key will generate a new secret and invalidate the current key. Continue?')) return;
-    try {
-      const res = await api.tenant.rotateKey(id);
-      if (res.success && res.rawKey) {
-        setCreatedKeyData(res);
-        fetchKeys();
+  const handleRevoke = (id) => {
+    setConfirmAction({
+      title: 'Revoke API Key',
+      message: 'Are you sure you want to revoke this API key? Requests using it will immediately fail.',
+      confirmLabel: 'Revoke Key',
+      onConfirm: async () => {
+        setConfirmAction(null);
+        try {
+          await api.tenant.revokeKey(id);
+          setFeedback({ type: 'success', text: 'API key revoked.' });
+          fetchKeys();
+        } catch (err) {
+          setFeedback({ type: 'error', text: err.message || 'Failed to revoke key.' });
+        }
       }
-    } catch (err) {
-      setFeedback({ type: 'error', text: err.message || 'Failed to rotate key.' });
-    }
+    });
   };
 
-  const handleDelete = async (id) => {
-    if (!confirm('Permanently delete this API key record?')) return;
-    try {
-      await api.tenant.deleteKey(id);
-      setFeedback({ type: 'success', text: 'API key deleted.' });
-      fetchKeys();
-    } catch (err) {
-      setFeedback({ type: 'error', text: err.message || 'Failed to delete key.' });
-    }
+  const handleRotate = (id) => {
+    setConfirmAction({
+      title: 'Rotate Secret Key',
+      message: 'Rotating this key will generate a new secret and immediately invalidate the current key. Continue?',
+      confirmLabel: 'Rotate Key',
+      onConfirm: async () => {
+        setConfirmAction(null);
+        try {
+          const res = await api.tenant.rotateKey(id);
+          if (res.success && res.rawKey) {
+            setCreatedKeyData(res);
+            fetchKeys();
+          }
+        } catch (err) {
+          setFeedback({ type: 'error', text: err.message || 'Failed to rotate key.' });
+        }
+      }
+    });
+  };
+
+  const handleDelete = (id) => {
+    setConfirmAction({
+      title: 'Delete API Key Record',
+      message: 'Permanently delete this API key record? This action cannot be undone.',
+      confirmLabel: 'Delete Record',
+      onConfirm: async () => {
+        setConfirmAction(null);
+        try {
+          await api.tenant.deleteKey(id);
+          setFeedback({ type: 'success', text: 'API key deleted.' });
+          fetchKeys();
+        } catch (err) {
+          setFeedback({ type: 'error', text: err.message || 'Failed to delete key.' });
+        }
+      }
+    });
   };
 
   const copyToClipboard = (text) => {
@@ -132,10 +151,10 @@ export default function ApiKeys() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
       {/* Top Banner Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+      <div className="page-header">
         <div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-heading)', margin: 0, letterSpacing: '-0.02em' }}>
-            API Keys & Authentication
+          <h1 className="page-title">
+            API Keys &amp; Authentication
           </h1>
           <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', margin: '0.25rem 0 0' }}>
             Generate scoped API credentials for your applications, microservices, and client workloads.
@@ -172,7 +191,7 @@ export default function ApiKeys() {
 
       {/* Keys List */}
       <div className="card-custom">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.5rem' }}>
           <div>
             <h2 style={{ fontSize: '1.1rem', fontWeight: 700, margin: 0 }}>Active Credentials</h2>
             <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: '0.15rem 0 0' }}>
@@ -330,23 +349,16 @@ export default function ApiKeys() {
 
       {/* Modal: Create API Key */}
       {showCreateModal && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(15, 23, 42, 0.45)',
-            backdropFilter: 'blur(6px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 1000,
-            padding: '1rem'
-          }}
-        >
-          <div className="card-custom" style={{ width: '100%', maxWidth: '520px', padding: '2rem', boxShadow: 'var(--shadow-hover)' }}>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: '0 0 1.25rem' }}>
-              Generate API Key
-            </h2>
+        <div className="modal-overlay" onClick={() => setShowCreateModal(false)}>
+          <div className="modal-content" style={{ maxWidth: '520px' }} onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0 }}>
+                Generate API Key
+              </h2>
+              <button type="button" onClick={() => setShowCreateModal(false)} aria-label="Close modal" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}>
+                <X size={18} />
+              </button>
+            </div>
 
             <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div>
@@ -456,20 +468,8 @@ export default function ApiKeys() {
 
       {/* Modal: Secret Key Reveal (Shown ONLY ONCE) */}
       {createdKeyData && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(15, 23, 42, 0.55)',
-            backdropFilter: 'blur(8px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 1000,
-            padding: '1rem'
-          }}
-        >
-          <div className="card-custom" style={{ width: '100%', maxWidth: '540px', padding: '2rem', boxShadow: 'var(--shadow-hover)' }}>
+        <div className="modal-overlay">
+          <div className="modal-content" style={{ maxWidth: '540px' }} onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
               <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: '#dcfce7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <CheckCircle size={20} color="#16a34a" />
@@ -529,6 +529,24 @@ export default function ApiKeys() {
                 style={{ padding: '0.65rem 1.5rem' }}
               >
                 I Have Safely Saved My Key
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Confirm Action Modal */}
+      {confirmAction && (
+        <div className="modal-overlay" onClick={() => setConfirmAction(null)}>
+          <div className="modal-content" style={{ maxWidth: '420px' }} onClick={(e) => e.stopPropagation()}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: '0.5rem' }}>{confirmAction.title}</h3>
+            <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
+              {confirmAction.message}
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.6rem', flexWrap: 'wrap' }}>
+              <button type="button" onClick={() => setConfirmAction(null)} className="btn-white-pill">Cancel</button>
+              <button type="button" onClick={confirmAction.onConfirm} className="btn-dark-pill" style={{ background: '#dc2626' }}>
+                {confirmAction.confirmLabel}
               </button>
             </div>
           </div>

@@ -30,17 +30,27 @@ export default function ModelPlayground() {
   const [response, setResponse] = useState(null);
   const [error, setError] = useState(null);
   const [copiedCode, setCopiedCode] = useState(false);
+  const [copiedResponse, setCopiedResponse] = useState(false);
   const [codeTab, setCodeTab] = useState('curl');
+  const [discoveredModels, setDiscoveredModels] = useState([]);
 
   useEffect(() => {
-    // If not super admin or if tenant, fetch tenant keys
+    // Fetch user's keys cleanly for hints
     api.tenant.getKeys().then((res) => {
       if (res.success && res.keys && res.keys.length > 0) {
         setKeys(res.keys);
-        // Note: Raw key isn't stored in DB, but user can paste their raw key or use test bearer
       }
     }).catch(() => {});
-  }, []);
+
+    // For admins, dynamically retrieve active models discovered from connected providers
+    if (isSuperAdmin && api.providers?.listModels) {
+      api.providers.listModels(false).then((res) => {
+        if (res.success && Array.isArray(res.models) && res.models.length > 0) {
+          setDiscoveredModels(res.models.filter((m) => m.available));
+        }
+      }).catch(() => {});
+    }
+  }, [isSuperAdmin]);
 
   const handleRun = async () => {
     if (!selectedKey.trim()) {
@@ -205,6 +215,13 @@ console.log(data);`;
               >
                 <option value="qwen2.5:3b">Qwen 2.5 3B (Local GPU)</option>
                 <option value="qwen2.5:1.5b">Qwen 2.5 1.5B (Fast Local)</option>
+                {discoveredModels
+                  .filter((dm) => dm.modelId !== 'qwen2.5:3b' && dm.modelId !== 'qwen2.5:1.5b')
+                  .map((dm) => (
+                    <option key={dm.modelKey} value={dm.modelId}>
+                      {dm.modelName || dm.modelId} ({dm.providerName})
+                    </option>
+                  ))}
                 <option value="gpt-4o">OpenAI GPT-4o (Gateway Alias)</option>
                 <option value="gpt-4o-mini">OpenAI GPT-4o-mini (Alias)</option>
                 <option value="claude-3-5-sonnet">Claude 3.5 Sonnet (Alias)</option>
@@ -275,9 +292,9 @@ console.log(data);`;
 
           {/* User Prompt */}
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem', flexWrap: 'wrap', gap: '0.4rem' }}>
               <label style={{ fontSize: '0.8rem', fontWeight: 700, margin: 0 }}>
-                User Prompt
+                User Prompt <span style={{ fontWeight: 500, color: 'var(--text-muted)', fontSize: '0.72rem' }}>(Ctrl+Enter to run)</span>
               </label>
               <button
                 type="button"
@@ -296,6 +313,12 @@ console.log(data);`;
               rows={4}
               value={userPrompt}
               onChange={(e) => setUserPrompt(e.target.value)}
+              onKeyDown={(e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !loading) {
+                  e.preventDefault();
+                  handleRun();
+                }
+              }}
               placeholder="Ask anything..."
               style={{
                 width: '100%',
@@ -324,7 +347,7 @@ console.log(data);`;
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           {/* Header Metadata Chips */}
           <div className="card-custom" style={{ padding: '1rem 1.25rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.65rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Clock size={16} color="var(--text-secondary)" />
                 <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Latency:</span>
@@ -381,15 +404,33 @@ console.log(data);`;
 
           {/* Response Output */}
           <div className="card-custom" style={{ minHeight: '260px', display: 'flex', flexDirection: 'column' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
               <h3 style={{ fontSize: '0.95rem', fontWeight: 700, margin: 0 }}>Model Response</h3>
-              {response?.data?.usage && (
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
-                  {response.data._meta?.resolved_model ? `${response.data._meta.resolved_model} · ` : ''}
-                  {response.data._meta?.tokens_per_sec ? `${response.data._meta.tokens_per_sec} tok/s · ` : ''}
-                  {response.data.usage.prompt_tokens} in + {response.data.usage.completion_tokens} out ({response.data.usage.total_tokens} tokens)
-                </span>
-              )}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                {response?.data?.usage && (
+                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
+                    {response.data._meta?.resolved_model ? `${response.data._meta.resolved_model} · ` : ''}
+                    {response.data._meta?.tokens_per_sec ? `${response.data._meta.tokens_per_sec} tok/s · ` : ''}
+                    {response.data.usage.prompt_tokens} in + {response.data.usage.completion_tokens} out ({response.data.usage.total_tokens} tokens)
+                  </span>
+                )}
+                {response && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const text = response.data?.choices?.[0]?.message?.content || JSON.stringify(response.data, null, 2);
+                      navigator.clipboard.writeText(text);
+                      setCopiedResponse(true);
+                      setTimeout(() => setCopiedResponse(false), 2000);
+                    }}
+                    className="btn-white-pill"
+                    style={{ padding: '0.2rem 0.6rem', fontSize: '0.72rem' }}
+                  >
+                    {copiedResponse ? <Check size={12} /> : <Copy size={12} />}
+                    {copiedResponse ? 'Copied!' : 'Copy'}
+                  </button>
+                )}
+              </div>
             </div>
 
             <div
@@ -418,7 +459,7 @@ console.log(data);`;
 
           {/* Code Integration Tab */}
           <div className="card-custom">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
               <div style={{ display: 'flex', gap: '0.5rem' }}>
                 {['curl', 'python', 'node'].map((tab) => (
                   <button

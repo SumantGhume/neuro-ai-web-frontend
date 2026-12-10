@@ -48,10 +48,10 @@ export default function UsageAnalytics() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
       {/* Top Banner Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+      <div className="page-header">
         <div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-heading)', margin: 0, letterSpacing: '-0.02em' }}>
-            Usage Analytics & Logs
+          <h1 className="page-title">
+            Usage Analytics &amp; Logs
           </h1>
           <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', margin: '0.25rem 0 0' }}>
             Inspect call volume, token burn rate, latency metrics, and historical logs.
@@ -59,7 +59,7 @@ export default function UsageAnalytics() {
         </div>
 
         {/* Filters */}
-        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+        <div className="filter-row">
           <select
             value={service}
             onChange={(e) => setService(e.target.value)}
@@ -112,7 +112,7 @@ export default function UsageAnalytics() {
       </div>
 
       {/* 4 Metric Tiles */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '1.25rem' }}>
+      <div className="grid-auto-sm">
         <div className="card-custom">
           <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-secondary)' }}>Total Invocations</span>
           <div style={{ fontSize: '1.85rem', fontWeight: 800, color: 'var(--text-heading)', margin: '0.5rem 0 0.25rem' }}>
@@ -170,49 +170,52 @@ export default function UsageAnalytics() {
             No usage registered in the selected window. Run a request in the playground to see live charts.
           </div>
         ) : (
-          <div style={{ display: 'flex', alignItems: 'flex-end', gap: '1rem', height: '180px', padding: '1rem 0' }}>
-            {timeSeries.map((item, idx) => {
-              const heightPct = Math.max(10, Math.round(((item.credits || 0) / maxDailyTokens) * 100));
-              const isToday = idx === timeSeries.length - 1;
-              return (
-                <div
-                  key={item.date || idx}
-                  style={{
-                    flex: 1,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    gap: '0.5rem',
-                    height: '100%',
-                    justifyContent: 'flex-end'
-                  }}
-                >
-                  <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)' }}>
-                    {item.credits || 0}
-                  </div>
+          <div className="table-responsive">
+            <div style={{ display: 'flex', alignItems: 'flex-end', gap: 'clamp(0.35rem, 1vw, 0.85rem)', height: '185px', padding: '1rem 0', minWidth: days > 10 ? `${days * 34}px` : '100%' }}>
+              {timeSeries.map((item, idx) => {
+                const heightPct = Math.max(10, Math.round(((item.credits || 0) / maxDailyTokens) * 100));
+                const isToday = idx === timeSeries.length - 1;
+                return (
                   <div
+                    key={item.date || idx}
                     style={{
-                      width: '100%',
-                      maxWidth: '42px',
-                      height: `${heightPct}%`,
-                      background: isToday ? 'var(--text-heading)' : 'var(--accent-gradient)',
-                      borderRadius: '12px',
-                      transition: 'height 0.3s ease'
+                      flex: 1,
+                      minWidth: '24px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      gap: '0.5rem',
+                      height: '100%',
+                      justifyContent: 'flex-end'
                     }}
-                  />
-                  <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                    {item.date ? item.date.slice(5) : `D${idx + 1}`}
-                  </span>
-                </div>
-              );
-            })}
+                  >
+                    <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)' }}>
+                      {item.credits || 0}
+                    </div>
+                    <div
+                      style={{
+                        width: '100%',
+                        maxWidth: '42px',
+                        height: `${heightPct}%`,
+                        background: isToday ? 'var(--text-heading)' : 'var(--accent-gradient)',
+                        borderRadius: '12px',
+                        transition: 'height 0.3s ease'
+                      }}
+                    />
+                    <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                      {item.date ? item.date.slice(5) : `D${idx + 1}`}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         )}
       </div>
 
       {/* Detailed Request Logs Table */}
       <div className="card-custom">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.5rem' }}>
           <div>
             <h2 style={{ fontSize: '1.1rem', fontWeight: 700, margin: 0 }}>Request Invocations Log</h2>
             <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: '0.15rem 0 0' }}>
