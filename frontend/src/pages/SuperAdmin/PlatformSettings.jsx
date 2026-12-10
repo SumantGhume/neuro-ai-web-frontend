@@ -66,8 +66,8 @@ export default function PlatformSettings() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem', maxWidth: '900px' }}>
       <div>
-        <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-heading)', margin: 0, letterSpacing: '-0.02em' }}>
-          Platform Settings & Customization
+        <h1 className="page-title">
+          Platform Settings &amp; Customization
         </h1>
         <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', margin: '0.25rem 0 0' }}>
           Manage global rate limits, offline pricing conversion rates, and tenant registration parameters.

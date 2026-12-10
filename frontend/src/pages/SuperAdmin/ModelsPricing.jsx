@@ -8,9 +8,7 @@ import {
   ToggleLeft,
   ToggleRight,
   RefreshCw,
-  Sliders,
-  DollarSign,
-  Zap
+  X
 } from 'lucide-react';
 import { api } from '../../services/api.js';
 
@@ -79,7 +77,7 @@ export default function ModelsPricing() {
 
   const handleAddModel = () => {
     if (!newModel.modelId.trim() || !newModel.name.trim()) {
-      alert('Model ID and Name are required.');
+      setFeedback({ type: 'error', text: 'Model ID and Display Name are required.' });
       return;
     }
     setModels([
@@ -105,16 +103,16 @@ export default function ModelsPricing() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
       {/* Top Banner Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+      <div className="page-header">
         <div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-heading)', margin: 0, letterSpacing: '-0.02em' }}>
-            AI Models & Token Pricing
+          <h1 className="page-title">
+            AI Models &amp; Token Pricing
           </h1>
           <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', margin: '0.25rem 0 0' }}>
             Configure credit cost per inference, rate limits, and enable/disable models dynamically.
           </p>
         </div>
-        <div style={{ display: 'flex', gap: '0.75rem' }}>
+        <div className="filter-row">
           <button
             onClick={() => setShowAddModal(true)}
             className="btn-light-pill"
@@ -155,7 +153,7 @@ export default function ModelsPricing() {
 
       {/* Models Catalog Table */}
       <div className="card-custom">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.5rem' }}>
           <div>
             <h2 style={{ fontSize: '1.1rem', fontWeight: 700, margin: 0 }}>Active Model Matrix</h2>
             <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: '0.15rem 0 0' }}>
@@ -299,31 +297,16 @@ export default function ModelsPricing() {
 
       {/* Add Custom Model Modal */}
       {showAddModal && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(15, 23, 42, 0.45)',
-            backdropFilter: 'blur(6px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 1000,
-            padding: '1rem'
-          }}
-        >
-          <div
-            className="card-custom"
-            style={{
-              width: '100%',
-              maxWidth: '520px',
-              padding: '2rem',
-              boxShadow: 'var(--shadow-hover)'
-            }}
-          >
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: '0 0 1.25rem' }}>
-              Add New Model to Catalog
-            </h2>
+        <div className="modal-overlay" onClick={() => setShowAddModal(false)}>
+          <div className="modal-content" style={{ maxWidth: '520px' }} onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0 }}>
+                Add New Model to Catalog
+              </h2>
+              <button type="button" onClick={() => setShowAddModal(false)} aria-label="Close modal" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}>
+                <X size={18} />
+              </button>
+            </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div>

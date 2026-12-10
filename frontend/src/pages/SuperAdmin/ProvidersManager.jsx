@@ -268,7 +268,7 @@ export default function ProvidersManager({ onSelectTab }) {
               </div>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', paddingTop: '0.25rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', paddingTop: '0.25rem', flexWrap: 'wrap' }}>
               <button
                 onClick={() => handleProbe(p._id)}
                 disabled={probingId === p._id}
