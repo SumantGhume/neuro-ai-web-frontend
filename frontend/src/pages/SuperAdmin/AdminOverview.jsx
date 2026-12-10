@@ -60,21 +60,21 @@ export default function AdminOverview({ onSelectTab }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       {/* Top Controls Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+      <div className="page-header">
         <div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-heading)', margin: 0, letterSpacing: '-0.02em' }}>
-            Platform Overview & Operations
+          <h1 className="page-title">
+            Platform Overview &amp; Operations
           </h1>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: '0.2rem 0 0' }}>
             Live telemetry, client onboarding directory, and token ledger metrics.
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.75rem' }}>
+        <div className="filter-row">
           <button
             onClick={() => onSelectTab && onSelectTab('tenants')}
             className="btn-light-pill"
-            style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem' }}
+            style={{ fontSize: '0.82rem' }}
           >
             <Plus size={15} /> Add New Client
           </button>
@@ -82,7 +82,7 @@ export default function AdminOverview({ onSelectTab }) {
             onClick={fetchOverview}
             disabled={loading}
             className="btn-dark-pill"
-            style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem' }}
+            style={{ fontSize: '0.82rem' }}
           >
             <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
             Refresh Data
@@ -97,7 +97,7 @@ export default function AdminOverview({ onSelectTab }) {
       )}
 
       {/* 4 Stat Cards in a Row */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '1.25rem' }}>
+      <div className="grid-auto-sm">
         {/* Card 1: Total Tenants */}
         <div className="card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--text-secondary)', fontSize: '0.85rem', fontWeight: 600 }}>
@@ -171,7 +171,7 @@ export default function AdminOverview({ onSelectTab }) {
       <div className="grid-split-2-1">
         {/* Weekly Invocations Bar Chart */}
         <div className="card">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.5rem' }}>
             <div>
               <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-heading)', margin: 0 }}>
                 Weekly Request Volume
@@ -185,7 +185,7 @@ export default function AdminOverview({ onSelectTab }) {
             </span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'flex-end', gap: '1rem', height: '170px', justifyContent: 'space-between', padding: '0 0.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'flex-end', gap: 'clamp(0.35rem, 1.5vw, 1rem)', height: '170px', justifyContent: 'space-between', padding: '0 0.25rem' }}>
             {weeklyAnalytics.map((item, idx) => {
               const heightPct = Math.max(8, Math.round(((item.count || 0) / maxWeeklyCalls) * 100));
               const isToday = idx === weeklyAnalytics.length - 1;
@@ -292,7 +292,7 @@ export default function AdminOverview({ onSelectTab }) {
 
         {/* Real Clients / Tenants Roster */}
         <div className="card">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.5rem' }}>
             <div>
               <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-heading)', margin: 0 }}>
                 Recent Registered Clients
@@ -328,7 +328,7 @@ export default function AdminOverview({ onSelectTab }) {
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               {recentTenants.map((client) => (
-                <div key={client._id || client.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.5rem 0', borderBottom: '1px solid #f1f5f9' }}>
+                <div key={client._id || client.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.65rem', padding: '0.5rem 0', borderBottom: '1px solid #f1f5f9' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'var(--accent-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent-indigo)', fontWeight: 800 }}>
                       {client.name ? client.name.charAt(0).toUpperCase() : 'C'}

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Search, Menu, Play, Activity, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 
@@ -22,10 +22,23 @@ const CLIENT_ROUTES = [
   { id: 'playground', label: 'Test Inference Playground', keywords: 'prompt chat completions' }
 ];
 
-export default function Header({ searchPlaceholder = 'Quick jump to section...', onSearch, onOpenMobileMenu, onSelectTab }) {
+export default function Header({ searchPlaceholder = 'Quick jump (press /)...', onSearch, onOpenMobileMenu, onSelectTab }) {
   const { user, isSuperAdmin } = useAuth();
   const [query, setQuery] = useState('');
   const [focused, setFocused] = useState(false);
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    const handleKey = (e) => {
+      const tag = document.activeElement?.tagName;
+      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+        e.preventDefault();
+        inputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, []);
 
   const routes = isSuperAdmin ? ADMIN_ROUTES : CLIENT_ROUTES;
   const matches = useMemo(() => {
@@ -59,8 +72,10 @@ export default function Header({ searchPlaceholder = 'Quick jump to section...',
         <div style={{ position: 'relative', flex: 1, maxWidth: '420px', minWidth: 0 }}>
           <Search size={17} color="#9ca3af" style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
           <input
+            ref={inputRef}
             type="text"
             placeholder={searchPlaceholder}
+            aria-label="Quick jump to section"
             className="search-input"
             value={query}
             onFocus={() => setFocused(true)}
@@ -68,6 +83,10 @@ export default function Header({ searchPlaceholder = 'Quick jump to section...',
             onKeyDown={(e) => {
               if (e.key === 'Enter' && matches.length > 0) {
                 jumpTo(matches[0].id);
+              } else if (e.key === 'Escape') {
+                setQuery('');
+                setFocused(false);
+                inputRef.current?.blur();
               }
             }}
             onChange={(e) => {

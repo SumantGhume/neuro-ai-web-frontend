@@ -69,10 +69,12 @@ function AppContent() {
             style={{
               background: 'var(--text-heading)',
               color: '#ffffff',
-              padding: '0.6rem 1.5rem',
+              padding: '0.6rem 1.25rem',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '0.65rem',
               fontSize: '0.85rem',
               position: 'sticky',
               top: 0,
@@ -82,11 +84,11 @@ function AppContent() {
             <span>
               Signed in as <strong>{user?.name}</strong> ({isSuperAdmin ? 'Super Admin' : 'Client'})
             </span>
-            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
               <button
                 onClick={() => setShowLanding(false)}
-                className="btn-light-pill"
-                style={{ padding: '0.3rem 0.85rem', fontSize: '0.75rem' }}
+                className="btn-white-pill"
+                style={{ padding: '0.35rem 0.9rem', fontSize: '0.78rem' }}
               >
                 Return to Dashboard →
               </button>

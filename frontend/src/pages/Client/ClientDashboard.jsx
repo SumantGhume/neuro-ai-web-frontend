@@ -1,16 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import {
-  CreditCard,
   Key,
   Activity,
   Zap,
   TrendingUp,
   Clock,
   ArrowUpRight,
-  ShieldCheck,
   Plus,
-  RefreshCw,
-  Sliders
+  Copy,
+  Check
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { api } from '../../services/api.js';
@@ -20,6 +18,21 @@ export default function ClientDashboard({ onSelectTab }) {
   const [summary, setSummary] = useState(null);
   const [recentLogs, setRecentLogs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [copiedCurl, setCopiedCurl] = useState(false);
+
+  const curlSnippet = `curl -X POST ${window.location.origin}/v1/chat/completions \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer YOUR_API_KEY" \\
+  -d '{
+    "model": "qwen2.5:3b",
+    "messages": [{"role": "user", "content": "Analyze our Q3 sales performance."}]
+  }'`;
+
+  const handleCopyCurl = () => {
+    navigator.clipboard.writeText(curlSnippet);
+    setCopiedCurl(true);
+    setTimeout(() => setCopiedCurl(false), 2000);
+  };
 
   const loadData = async () => {
     try {
@@ -55,10 +68,10 @@ export default function ClientDashboard({ onSelectTab }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
       {/* Top Banner Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+      <div className="page-header">
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
-            <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-heading)', margin: 0, letterSpacing: '-0.02em' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
+            <h1 className="page-title">
               Welcome back, {user?.name || 'Developer'}
             </h1>
             <span
@@ -80,7 +93,7 @@ export default function ClientDashboard({ onSelectTab }) {
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.75rem' }}>
+        <div className="filter-row">
           <button
             onClick={() => onSelectTab('keys')}
             className="btn-accent-pill"
@@ -99,7 +112,7 @@ export default function ClientDashboard({ onSelectTab }) {
       </div>
 
       {/* Metric Cards Row */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem' }}>
+      <div className="grid-auto-md">
         {/* Token Credits Card */}
         <div className="card-floating" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div>
@@ -183,7 +196,7 @@ export default function ClientDashboard({ onSelectTab }) {
 
       {/* Integration Code Snippet */}
       <div className="card-floating" style={{ padding: '1.5rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.75rem' }}>
           <div>
             <h3 style={{ fontSize: '1.05rem', fontWeight: 700, margin: 0, color: 'var(--text-heading)' }}>
               Quick AI Integration (OpenAI-Compatible)
@@ -192,14 +205,25 @@ export default function ClientDashboard({ onSelectTab }) {
               Point any standard OpenAI SDK or curl to your self-hosted NeuroAI gateway:
             </p>
           </div>
-          <span className="badge-pill badge-indigo">Standard HTTP/REST</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <span className="badge-pill badge-indigo">Standard HTTP/REST</span>
+            <button
+              type="button"
+              onClick={handleCopyCurl}
+              className="btn-white-pill"
+              style={{ padding: '0.35rem 0.75rem', fontSize: '0.75rem' }}
+            >
+              {copiedCurl ? <Check size={13} /> : <Copy size={13} />}
+              {copiedCurl ? 'Copied!' : 'Copy cURL'}
+            </button>
+          </div>
         </div>
 
         <pre
           style={{
             background: '#0f172a',
             color: '#e2e8f0',
-            padding: '1.25rem',
+            padding: '1.15rem',
             borderRadius: '12px',
             fontSize: '0.825rem',
             fontFamily: 'monospace',
@@ -207,19 +231,13 @@ export default function ClientDashboard({ onSelectTab }) {
             margin: 0
           }}
         >
-{`curl -X POST http://localhost:5000/v1/chat/completions \\
-  -H "Content-Type: application/json" \\
-  -H "Authorization: Bearer YOUR_API_KEY" \\
-  -d '{
-    "model": "qwen2.5:7b",
-    "messages": [{"role": "user", "content": "Analyze our Q3 sales performance."}]
-  }'`}
+          {curlSnippet}
         </pre>
       </div>
 
       {/* Recent API Call Logs */}
       <div className="card-floating" style={{ padding: '1.5rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
           <h3 style={{ fontSize: '1.05rem', fontWeight: 700, margin: 0, color: 'var(--text-heading)' }}>
             Live Inference Telemetry
           </h3>
@@ -232,7 +250,7 @@ export default function ClientDashboard({ onSelectTab }) {
           </button>
         </div>
 
-        <div style={{ overflowX: 'auto' }}>
+        <div className="table-responsive">
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.825rem' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)' }}>

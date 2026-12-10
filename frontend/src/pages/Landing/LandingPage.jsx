@@ -73,7 +73,7 @@ export default function LandingPage({ onOpenAuth }) {
         </div>
 
         {/* Hero Architecture Card */}
-        <div className="card" style={{ padding: '2rem', border: '1px solid #e2e8f0', borderRadius: '28px', boxShadow: '0 25px 60px -15px rgba(17, 24, 39, 0.1)', background: '#ffffff', textAlign: 'left' }}>
+        <div id="architecture" className="card" style={{ padding: 'clamp(1.15rem, 3vw, 2rem)', border: '1px solid #e2e8f0', borderRadius: '24px', boxShadow: '0 25px 60px -15px rgba(17, 24, 39, 0.1)', background: '#ffffff', textAlign: 'left' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-light)', paddingBottom: '1.25rem', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
               <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-heading)', margin: 0 }}>Gateway Architecture & Telemetry</h3>
@@ -124,9 +124,9 @@ export default function LandingPage({ onOpenAuth }) {
       </section>
 
       {/* Feature Section */}
-      <section id="features" style={{ maxWidth: '1200px', margin: '0 auto', padding: '4rem 2rem' }}>
-        <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-          <h2 style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--text-heading)' }}>Engineered For Production AI Workloads</h2>
+      <section id="features" className="landing-section">
+        <div style={{ textAlign: 'center', marginBottom: '2.75rem' }}>
+          <h2 className="landing-section-title">Engineered For Production AI Workloads</h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', marginTop: '0.5rem' }}>Security, microsecond rate limiting, and developer ergonomics.</p>
         </div>
 
@@ -164,9 +164,9 @@ export default function LandingPage({ onOpenAuth }) {
       </section>
 
       {/* Models Section */}
-      <section id="models" style={{ maxWidth: '1200px', margin: '0 auto', padding: '2rem 2rem 5rem' }}>
-        <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-          <h2 style={{ fontSize: '2.25rem', fontWeight: 800, color: 'var(--text-heading)' }}>Multi-Modal AI Capabilities</h2>
+      <section id="models" className="landing-section" style={{ paddingBottom: 'clamp(3rem, 6vw, 5rem)' }}>
+        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+          <h2 className="landing-section-title">Multi-Modal AI Capabilities</h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', marginTop: '0.5rem' }}>
             Unified gateway endpoints for text, vision, speech, and document parsing
           </p>
@@ -200,11 +200,13 @@ export default function LandingPage({ onOpenAuth }) {
       </section>
 
       {/* Footer */}
-      <footer style={{ borderTop: '1px solid var(--border-light)', background: '#ffffff', padding: '3rem 2rem', textAlign: 'center' }}>
+      <footer style={{ borderTop: '1px solid var(--border-light)', background: '#ffffff', padding: '2.25rem 1.25rem', textAlign: 'center' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Zap size={20} color="#4f46e5" />
-            <span style={{ fontWeight: 800 }}>logoipsum•</span>
+            <div style={{ width: '28px', height: '28px', background: 'var(--accent-gradient)', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Zap size={16} color="#ffffff" />
+            </div>
+            <span style={{ fontWeight: 800, color: 'var(--text-heading)' }}>neuroai<span style={{ color: 'var(--accent-indigo)' }}>•</span></span>
           </div>
           <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
             © 2026 NeuroAI Multi-Tenant Gateway. All rights reserved.

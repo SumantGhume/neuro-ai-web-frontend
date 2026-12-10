@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Zap, X, RefreshCw, AlertCircle, CheckCircle, ShieldCheck, Building } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Zap, X, RefreshCw, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { useAuth, validators } from '../../context/AuthContext.jsx';
 
 export default function AuthModal({ isOpen, onClose, initialTab = 'login', defaultTab, onSuccess }) {
@@ -17,6 +17,20 @@ export default function AuthModal({ isOpen, onClose, initialTab = 'login', defau
   const [formErrors, setFormErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [generalError, setGeneralError] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+
+  useEffect(() => {
+    setTab(defaultTab || initialTab);
+  }, [defaultTab, initialTab, isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -145,7 +159,7 @@ export default function AuthModal({ isOpen, onClose, initialTab = 'login', defau
             <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
               <Zap size={12} color="var(--accent-indigo)" /> Quick Test Sign In:
             </div>
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
+            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
               <button
                 type="button"
                 onClick={() => handleQuickFill('admin@neuroai.dev', 'Admin@123456')}
@@ -248,14 +262,24 @@ export default function AuthModal({ isOpen, onClose, initialTab = 'login', defau
 
           <div>
             <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>Password *</label>
-            <input
-              type="password"
-              className="input-field"
-              style={{ borderColor: formErrors.password ? 'var(--color-coral)' : '' }}
-              placeholder="••••••••"
-              value={formData.password}
-              onChange={(e) => handleInputChange('password', e.target.value)}
-            />
+            <div style={{ position: 'relative' }}>
+              <input
+                type={showPassword ? 'text' : 'password'}
+                className="input-field"
+                style={{ borderColor: formErrors.password ? 'var(--color-coral)' : '', paddingRight: '2.5rem' }}
+                placeholder="••••••••"
+                value={formData.password}
+                onChange={(e) => handleInputChange('password', e.target.value)}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                style={{ position: 'absolute', right: '0.75rem', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', display: 'flex' }}
+              >
+                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
+            </div>
             {formErrors.password && (
               <span style={{ fontSize: '0.725rem', color: 'var(--color-coral)', marginTop: '0.2rem', display: 'block' }}>{formErrors.password}</span>
             )}
