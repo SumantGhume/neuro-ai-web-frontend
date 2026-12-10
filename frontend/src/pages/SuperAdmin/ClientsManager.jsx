@@ -110,11 +110,11 @@ export default function ClientsManager({ onSelectTab }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       {/* Top Header Bar */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="page-header">
         <div>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-heading)', margin: 0 }}>
+          <h1 className="page-title">
             Clients Management
-          </h2>
+          </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', margin: '0.2rem 0 0' }}>
             Manage client companies, API credentials, monthly token quotas, and active statuses.
           </p>
@@ -157,7 +157,7 @@ export default function ClientsManager({ onSelectTab }) {
       )}
 
       {/* Search and Filter Box */}
-      <div className="card-floating" style={{ padding: '1rem 1.5rem' }}>
+      <div className="card-floating" style={{ padding: '1rem 1.25rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', maxWidth: '420px', background: 'var(--bg-input)', borderRadius: 'var(--radius-pill)', padding: '0.45rem 1rem' }}>
           <Search size={16} color="var(--text-muted)" />
           <input
@@ -167,12 +167,17 @@ export default function ClientsManager({ onSelectTab }) {
             onChange={(e) => setSearchTerm(e.target.value)}
             style={{ border: 'none', background: 'transparent', outline: 'none', width: '100%', fontSize: '0.85rem', color: 'var(--text-main)' }}
           />
+          {searchTerm && (
+            <button type="button" onClick={() => setSearchTerm('')} aria-label="Clear filter" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', display: 'flex' }}>
+              <X size={14} />
+            </button>
+          )}
         </div>
       </div>
 
       {/* Clients Directory Table */}
       <div className="card-floating" style={{ padding: 0, overflow: 'hidden' }}>
-        <div style={{ overflowX: 'auto' }}>
+        <div className="table-responsive">
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.85rem' }}>
             <thead>
               <tr style={{ background: '#f8fafc', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
@@ -380,7 +385,7 @@ export default function ClientsManager({ onSelectTab }) {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', marginTop: '0.5rem' }}>
+              <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', marginTop: '0.5rem', flexWrap: 'wrap' }}>
                 <button type="button" onClick={() => setShowAddModal(false)} className="btn-white-pill">Cancel</button>
                 <button type="submit" disabled={submitting} className="btn-dark-pill">
                   {submitting ? <RefreshCw className="animate-spin" size={16} /> : 'Create Client Workspace'}

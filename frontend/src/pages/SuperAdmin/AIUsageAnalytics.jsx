@@ -104,23 +104,25 @@ export default function AIUsageAnalytics({ onSelectTab }) {
         <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <TrendingUp size={17} color="var(--accent-indigo)" /> 7-Day Gateway Request Volume
         </h3>
-        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.max(1, weekly.length)}, 1fr)`, gap: '0.75rem', alignItems: 'end', height: '160px', paddingTop: '1rem' }}>
-          {weekly.map((day) => {
-            const pct = Math.max(6, Math.round(((day.count || 0) / maxWeekly) * 100));
-            return (
-              <div key={day._id || day.date} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%', justifyContent: 'flex-end', gap: '0.4rem' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-heading)' }}>{day.count || 0}</span>
-                <div style={{ width: '100%', maxWidth: '48px', height: `${pct}%`, background: 'var(--accent-gradient)', borderRadius: '8px 8px 4px 4px' }} />
-                <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{String(day._id || day.date || '').slice(5)}</span>
-              </div>
-            );
-          })}
+        <div className="table-responsive">
+          <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.max(1, weekly.length)}, 1fr)`, gap: '0.65rem', alignItems: 'end', height: '160px', paddingTop: '1rem', minWidth: '280px' }}>
+            {weekly.map((day) => {
+              const pct = Math.max(6, Math.round(((day.count || 0) / maxWeekly) * 100));
+              return (
+                <div key={day._id || day.date} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%', justifyContent: 'flex-end', gap: '0.4rem' }}>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-heading)' }}>{day.count || 0}</span>
+                  <div style={{ width: '100%', maxWidth: '48px', height: `${pct}%`, background: 'var(--accent-gradient)', borderRadius: '8px 8px 4px 4px' }} />
+                  <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{String(day._id || day.date || '').slice(5)}</span>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
 
       {/* Model Quality vs Throughput Summary */}
       <div className="card">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.9rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.9rem', flexWrap: 'wrap', gap: '0.5rem' }}>
           <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: 0 }}>Evaluated Model Efficiency</h3>
           {onSelectTab && (
             <button onClick={() => onSelectTab('benchmarking')} className="btn-white-pill" style={{ fontSize: '0.78rem' }}>
